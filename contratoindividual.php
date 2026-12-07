@@ -114,6 +114,27 @@ foreach ($permiso as $p) {
 	<link rel="stylesheet" href="JsFunctions/Alert/loader.css">
 	<script src="JsFunctions/Alert/loader.js"></script>
 
+	<style>
+		.zona-geografica-panel { margin: 1rem 0 0; padding: 1.25rem 1rem .5rem; border: 1px solid #dfe6f1; border-radius: 14px; background: #f8fafc; }
+		.geo-title { margin: 1.5rem 0 .25rem; font-size: 1.05rem; font-weight: 700; color: #17233c; }
+		.geo-subtitle { margin-bottom: .75rem; color: #6b778c; font-size: .875rem; }
+		.zona-geografica-panel > .col-lg-12:first-child .form-group { padding: .8rem 1rem; border: 1px solid #e3e8f0; border-radius: 10px; background: #fff; }
+		.zona-geografica-panel .geo-control { margin-bottom: 1rem; }
+		.zona-geografica-panel .geo-control > label { margin-bottom: .45rem; font-weight: 600; color: #273552; }
+		.zona-geografica-panel .geo-control > .btn { margin-top: .65rem; margin-left: 0 !important; margin-right: .45rem; border-radius: 8px; }
+		.zona-geografica-panel .geo-results { margin-top: .25rem !important; align-items: stretch !important; }
+		.zona-geografica-panel .geo-results > .row { width: 100%; margin: 0 -8px; }
+		.zona-geografica-panel .geo-result-col { padding: 0 8px; margin-bottom: 1rem; }
+		.zona-geografica-panel .geo-card { height: 100%; margin: 0; border: 1px solid #dfe6f1; border-radius: 12px; box-shadow: none; overflow: hidden; }
+		.zona-geografica-panel .geo-card .card-header { min-height: auto; padding: .85rem 1rem; background: #fff; border-bottom: 1px solid #e7ebf2; }
+		.zona-geografica-panel .geo-card .card-title { font-size: 1rem; color: #17233c; }
+		.zona-geografica-panel .geo-card .card-body { padding: .4rem .9rem .9rem; }
+		.zona-geografica-panel .geo-table { margin: 0; table-layout: fixed; }
+		.zona-geografica-panel .geo-table th { padding: .6rem .45rem; font-size: .68rem; color: #69758b; border-top: 0; }
+		.zona-geografica-panel .geo-table td { padding: .6rem .45rem; vertical-align: middle; word-break: break-word; }
+		.zona-geografica-panel .geo-table th:last-child, .zona-geografica-panel .geo-table td:last-child { width: 76px; text-align: center; }
+		@media (max-width: 767.98px) { .zona-geografica-panel { padding: 1rem .65rem .25rem; } }
+	</style>
 </head>
 
 <body class="main-body leftmenu">
@@ -1112,8 +1133,9 @@ foreach ($permiso as $p) {
 
 											</div>
 											<hr />
-											<h5>Zona geográfica de prestación de los servicios del trabajador</h5>
-											<div class="row">
+											<h5 class="geo-title">Zona geográfica de prestación de los servicios del trabajador</h5>
+											<p class="geo-subtitle">Selecciona territorios específicos o habilita todo el territorio nacional.</p>
+											<div class="row zona-geografica-panel">
 												<div class="col-lg-12">
 													<div class="form-group">
 														<label class="custom-switch">
@@ -1123,7 +1145,7 @@ foreach ($permiso as $p) {
 														</label>
 													</div>
 												</div>
-												<div class="col-lg-6 zone">
+												<div class="col-lg-4 col-md-6 zone geo-control">
 													<label>Región</label>
 													<select id="zonaregion" name="zonaregion" required="" class="form-control text-dark zonaregion">
 														<?php
@@ -1143,7 +1165,7 @@ foreach ($permiso as $p) {
 													<button type="button" class="btn btn-outline-info ml-3" onclick="todaslasregiones(<?php $trabajador = $_SESSION['USER_ID'];
 																																		echo $trabajador; ?>)"><i class="fa fa-plus"> Todos</i></button>
 												</div>
-												<div class="col-lg-6 zone">
+												<div class="col-lg-4 col-md-6 zone geo-control">
 													<label>Provincia</label>
 													<select id="zonaprovincia" name="zonaprovincia" required="" class="form-control text-dark zonaprovincia">
 
@@ -1153,7 +1175,7 @@ foreach ($permiso as $p) {
 													<button type="button" class="btn btn-outline-info ml-3" onclick="todaslasprovincias(<?php $trabajador = $_SESSION['USER_ID'];
 																																		echo $trabajador; ?>)"><i class="fa fa-plus"> Todos</i></button>
 												</div>
-												<div class="col-lg-6 zone">
+												<div class="col-lg-4 col-md-12 zone geo-control">
 													<label>Comuna</label>
 													<select id="zonacomuna" name="zonacomuna" required="" class="form-control text-dark zonacomuna">
 
@@ -1163,16 +1185,16 @@ foreach ($permiso as $p) {
 													<button type="button" class="btn btn-outline-info ml-3" onclick="todaslascomunas(<?php $trabajador = $_SESSION['USER_ID'];
 																																		echo $trabajador; ?>)"><i class="fa fa-plus"> Todos</i></button>
 												</div>
-												<div class="col-lg-12 zone">
+												<div class="col-lg-12 zone geo-results">
 													<div class="row zone">
-														<div class="col-md-4">
-															<div class="card">
+														<div class="col-md-4 geo-result-col">
+															<div class="card geo-card">
 																<div class="card-header">
 																	<h3 class="card-title">Regiones</h3>
 																</div>
 																<div class="card-body">
 																	<div class="table-responsive">
-																		<table class="table table-hover table-striped">
+																		<table class="table table-hover table-striped geo-table">
 																			<thead>
 																				<tr>
 																					<th>Nombre</th>
@@ -1187,14 +1209,14 @@ foreach ($permiso as $p) {
 																</div>
 															</div>
 														</div>
-														<div class="col-md-4">
-															<div class="card">
+														<div class="col-md-4 geo-result-col">
+															<div class="card geo-card">
 																<div class="card-header">
 																	<h3 class="card-title">Provincias</h3>
 																</div>
 																<div class="card-body">
 																	<div class="table-responsive">
-																		<table class="table table-hover table-striped">
+																		<table class="table table-hover table-striped geo-table">
 																			<thead>
 																				<tr>
 																					<th>Nombre</th>
@@ -1209,14 +1231,14 @@ foreach ($permiso as $p) {
 																</div>
 															</div>
 														</div>
-														<div class="col-md-4">
-															<div class="card">
+														<div class="col-md-4 geo-result-col">
+															<div class="card geo-card">
 																<div class="card-header">
 																	<h3 class="card-title">Comunas</h3>
 																</div>
 																<div class="card-body">
 																	<div class="table-responsive">
-																		<table class="table table-hover table-striped">
+																		<table class="table table-hover table-striped geo-table">
 																			<thead>
 																				<tr>
 																					<th>Nombre</th>
@@ -2048,6 +2070,10 @@ foreach ($permiso as $p) {
 												</div>
 												<!----------Distribucion Turno Matutino------------->
 												<div class="col-lg-12 d-none matutino excluido">
+													<div class="form-group">
+														<label for="titulomatutino">Título del turno:</label>
+														<input type="text" class="form-control" id="titulomatutino" name="titulomatutino" maxlength="100" placeholder="Título opcional">
+													</div>
 													<table class="table w-100 table-bordered ">
 														<thead>
 															<tr>
@@ -2110,6 +2136,10 @@ foreach ($permiso as $p) {
 												</div>
 												<!----------Distribucion Turno Tarde------------->
 												<div class="col-lg-12  d-none tarde excluido">
+													<div class="form-group">
+														<label for="titulotarde">Título del turno:</label>
+														<input type="text" class="form-control" id="titulotarde" name="titulotarde" maxlength="100" placeholder="Título opcional">
+													</div>
 													<table class="table w-100 table-bordered">
 														<thead>
 															<tr>
@@ -2172,6 +2202,10 @@ foreach ($permiso as $p) {
 												</div>
 												<!----------Distribucion Turno Noche------------->
 												<div class="col-lg-12  d-none noche excluido">
+													<div class="form-group">
+														<label for="titulonoche">Título del turno:</label>
+														<input type="text" class="form-control" id="titulonoche" name="titulonoche" maxlength="100" placeholder="Título opcional">
+													</div>
 													<table class="table w-100 table-bordered">
 														<thead>
 															<tr>

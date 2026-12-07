@@ -593,6 +593,32 @@ if (isset($_POST['idempresa']) && isset($_POST['idtrabajador']) && isset($_POST[
     $horarioturno = $_POST['horarioturno'];
     $distribucion = "";
 
+    $titulosDisponibles = [
+        'matutino' => htmlspecialchars(trim((string)($_POST['titulomatutino'] ?? '')), ENT_QUOTES, 'UTF-8'),
+        'tarde' => htmlspecialchars(trim((string)($_POST['titulotarde'] ?? '')), ENT_QUOTES, 'UTF-8'),
+        'noche' => htmlspecialchars(trim((string)($_POST['titulonoche'] ?? '')), ENT_QUOTES, 'UTF-8')
+    ];
+    $ordenTurnos = [
+        3 => ['matutino', 'tarde'],
+        4 => ['tarde', 'noche'],
+        5 => ['matutino', 'noche'],
+        6 => ['matutino', 'tarde', 'noche']
+    ];
+    $titulosTurnos = [];
+    foreach ($ordenTurnos[(int)$horarioturno] ?? [] as $tipoTurno) {
+        $titulosTurnos[] = $titulosDisponibles[$tipoTurno];
+    }
+    $abrirTablaHorario = function () use (&$titulosTurnos, $horarioturno) {
+        $titulo = '';
+        if ((int)$horarioturno >= 3) {
+            $tituloPersonalizado = array_shift($titulosTurnos);
+            if ($tituloPersonalizado !== '') {
+                $titulo = "<p><strong>" . $tituloPersonalizado . "</strong></p>";
+            }
+        }
+        return $titulo . "<table border='1' cellspacing='0' cellpadding='3' width='100%'>";
+    };
+
 
     if ($horarioturno == 1) {
         $rotativo = "";
@@ -636,7 +662,7 @@ if (isset($_POST['idempresa']) && isset($_POST['idtrabajador']) && isset($_POST[
         $domingofin = date("H:i", strtotime($domingofin));
 
         //Agregar cabezale de table jornada general
-        $distribucion .= "<table border='1' width='100%' >";
+        $distribucion .= $abrirTablaHorario();
         $distribucion .= "<thead><tr><th>Días</th>";
         if ($lunes == 1) {
             $distribucion .= "<th>Lunes</th>";
@@ -757,7 +783,7 @@ if (isset($_POST['idempresa']) && isset($_POST['idtrabajador']) && isset($_POST[
         $domingofinm = date("H:i", strtotime($domingofinm));
 
         //Agregar cabezale de table jornada matutina
-        $distribucion .= "<table border='1' width='100%'>";
+        $distribucion .= $abrirTablaHorario();
         $distribucion .= "<thead><tr><th>Días</th>";
 
         if ($lunesm == 1) {
@@ -870,7 +896,7 @@ if (isset($_POST['idempresa']) && isset($_POST['idtrabajador']) && isset($_POST[
         $domingofint = date("H:i", strtotime($domingofint));
 
         //Agregar cabezale de table jornada Tarde
-        $distribucion = $distribucion . "<table border='1' width='100%'>";
+        $distribucion .= $abrirTablaHorario();
         $distribucion = $distribucion . "<thead><tr><th>Días</th>";
         if ($lunest == 1) {
             $distribucion = $distribucion . "<th>Lunes</th>";
@@ -984,7 +1010,7 @@ if (isset($_POST['idempresa']) && isset($_POST['idtrabajador']) && isset($_POST[
         $domingofint = date("H:i", strtotime($domingofint));
 
         //Agregar cabezale de table jornada Tarde
-        $distribucion = $distribucion . "<table border='1' width='100%'>";
+        $distribucion .= $abrirTablaHorario();
         $distribucion = $distribucion . "<thead><tr><th>Días</th>";
         if ($lunest == 1) {
             $distribucion = $distribucion . "<th>Lunes</th>";
@@ -1096,7 +1122,7 @@ if (isset($_POST['idempresa']) && isset($_POST['idtrabajador']) && isset($_POST[
         $domingofinn = date("H:i", strtotime($domingofinn));
 
         //Agregar cabezale de table jornada Nocturna
-        $distribucion .= "<table border='1' width='100%'>";
+        $distribucion .= $abrirTablaHorario();
         $distribucion .= "<thead><tr><th>Días</th>";
         if ($lunesn == 1) {
             $distribucion .= "<th>Lunes</th>";
@@ -1211,7 +1237,7 @@ if (isset($_POST['idempresa']) && isset($_POST['idtrabajador']) && isset($_POST[
         $domingofinm = date("H:i", strtotime($domingofinm));
 
         //Agregar cabezale de table jornada matutina
-        $distribucion .= "<table border='1' width='100%'>";
+        $distribucion .= $abrirTablaHorario();
         $distribucion .= "<thead><tr><th>Días</th>";
         if ($lunesm == 1) {
             $distribucion .= "<th>Lunes</th>";
@@ -1324,7 +1350,7 @@ if (isset($_POST['idempresa']) && isset($_POST['idtrabajador']) && isset($_POST[
         $domingofinn = date("H:i", strtotime($domingofinn));
 
         //Agregar cabezale de table jornada Nocturna
-        $distribucion .= "<table border='1' width='100%'>";
+        $distribucion .= $abrirTablaHorario();
         $distribucion .= "<thead><tr><th>Días</th>";
         if ($lunesn == 1) {
             $distribucion .= "<th>Lunes</th>";
@@ -1438,7 +1464,7 @@ if (isset($_POST['idempresa']) && isset($_POST['idtrabajador']) && isset($_POST[
         $domingofinm = date("H:i", strtotime($domingofinm));
 
         //Agregar cabezale de table jornada matutina
-        $distribucion .= "<table border='1' width='100%'>";
+        $distribucion .= $abrirTablaHorario();
         $distribucion .= "<thead><tr><th>Días</th>";
         if ($lunesm == 1) {
             $distribucion .= "<th>Lunes</th>";
@@ -1549,7 +1575,7 @@ if (isset($_POST['idempresa']) && isset($_POST['idtrabajador']) && isset($_POST[
         $domingofint = date("H:i", strtotime($domingofint));
 
         //Agregar cabezale de table jornada Tarde
-        $distribucion = $distribucion . "<table border='1' width='100%'>";
+        $distribucion .= $abrirTablaHorario();
         $distribucion = $distribucion . "<thead><tr><th>Días</th>";
         if ($lunest == 1) {
             $distribucion = $distribucion . "<th>Lunes</th>";
@@ -1663,7 +1689,7 @@ if (isset($_POST['idempresa']) && isset($_POST['idtrabajador']) && isset($_POST[
         $domingofinn = date("H:i", strtotime($domingofinn));
 
         //Agregar cabezale de table jornada Nocturna
-        $distribucion .= "<table border='1' width='100%'>";
+        $distribucion .= $abrirTablaHorario();
         $distribucion .= "<thead><tr><th>Días</th>";
         if ($lunesn == 1) {
             $distribucion .= "<th>Lunes</th>";

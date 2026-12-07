@@ -5185,6 +5185,28 @@ class Controller
         $this->desconectar();
     }
 
+    // Limpiar la selección geográfica temporal de un usuario.
+    public function limpiarzonasusuario($usuario)
+    {
+        $usuario = (int) $usuario;
+        $this->conexion();
+        $this->mi->begin_transaction();
+
+        try {
+            $this->mi->query("delete from resumencomuna where usuario = $usuario");
+            $this->mi->query("delete from resumenprovincia where usuario = $usuario");
+            $this->mi->query("delete from resumenregion where usuario = $usuario");
+            $this->mi->commit();
+            $this->desconectar();
+            return true;
+        } catch (Throwable $e) {
+            $this->mi->rollback();
+            $this->desconectar();
+            error_log("No se pudo limpiar la selección geográfica del usuario $usuario: " . $e->getMessage());
+            return false;
+        }
+    }
+
 
     //listar zonas region
     function listarzonasregion($trabajador)

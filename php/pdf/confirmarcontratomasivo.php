@@ -415,6 +415,11 @@ try {
         }
     }
 
+    // Las zonas son una selección temporal para el lote confirmado.
+    if (count($contratosRegistrados) > 0) {
+        $c->limpiarzonasusuario($_SESSION['USER_ID']);
+    }
+
     // ==================== LIMPIAR SESIÓN TEMPORAL ====================
     unset($_SESSION['contrato_masivo_preview']);
 

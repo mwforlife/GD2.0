@@ -1199,7 +1199,26 @@ function changetimeend4() {
 
 
 //Finalizar proceso de creacion de contrato - NUEVA VERSIÓN CON PREVIEW
+function advertirTitulosTurnosVacios() {
+  var tipoHorario = parseInt($("#horarioturno").val(), 10);
+  var camposPorHorario = {
+    3: ['#titulomatutino', '#titulotarde'],
+    4: ['#titulotarde', '#titulonoche'],
+    5: ['#titulomatutino', '#titulonoche'],
+    6: ['#titulomatutino', '#titulotarde', '#titulonoche']
+  };
+  var campos = camposPorHorario[tipoHorario] || [];
+  var cantidadVacios = campos.filter(function (selector) {
+    return $.trim($(selector).val() || '') === '';
+  }).length;
+
+  if (cantidadVacios > 0) {
+    ToastifyWarning('Hay turnos sin título. Esas tablas se mostrarán sin encabezado en el contrato.');
+  }
+}
+
 function finalizar() {
+  advertirTitulosTurnosVacios();
   // Llama a la nueva función de preview mejorada
   // Esta función ahora genera el PDF en memoria, lo muestra en un modal
   // y espera confirmación del usuario antes de guardar
@@ -1801,6 +1820,9 @@ function generar(valor) {
         tipojornada: tipojornada,
         horaspactadas: horaspactadas,
         horarioturno: horarioturno,
+        titulomatutino: $("#titulomatutino").val() || '',
+        titulotarde: $("#titulotarde").val() || '',
+        titulonoche: $("#titulonoche").val() || '',
         dias: dias,
         colacion: colacion,
         colacionimp: colacionimp,
@@ -1907,6 +1929,9 @@ function generar(valor) {
         duracionjor: duracionjor,
         diasf: diasf,
         horarioturno: horarioturno,
+        titulomatutino: $("#titulomatutino").val() || '',
+        titulotarde: $("#titulotarde").val() || '',
+        titulonoche: $("#titulonoche").val() || '',
         rotativo: rotativo,
         horaspactadas: horaspactadas,
         colaimpu: colaimpu,
@@ -2445,6 +2470,8 @@ function generarPreviewContrato() {
     ToastifyError("Por favor, complete todos los campos requeridos");
     return false;
   }
+
+  advertirTitulosTurnosVacios();
 
   // Mostrar loader
   $("#global-loader").fadeIn("slow");

@@ -497,6 +497,9 @@ try {
                $tra->getNombre() . " " . $tra->getApellido1() . " " . $tra->getApellido2();
     $c->RegistrarAuditoriaEventos($usuario, $eventos);
 
+    // Las zonas son una selección temporal para este contrato.
+    $c->limpiarzonasusuario($_SESSION['USER_ID']);
+
     // ==================== LIMPIAR SESIÓN TEMPORAL ====================
     unset($_SESSION['contrato_preview']);
 

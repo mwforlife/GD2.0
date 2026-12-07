@@ -1131,7 +1131,26 @@ function changetimeend4() {
 
 
 //Finalizar proceso de creacion de contrato
+function advertirTitulosTurnosVacios() {
+    var tipoHorario = parseInt($("#horarioturno").val(), 10);
+    var camposPorHorario = {
+        3: ['#titulomatutino', '#titulotarde'],
+        4: ['#titulotarde', '#titulonoche'],
+        5: ['#titulomatutino', '#titulonoche'],
+        6: ['#titulomatutino', '#titulotarde', '#titulonoche']
+    };
+    var campos = camposPorHorario[tipoHorario] || [];
+    var cantidadVacios = campos.filter(function (selector) {
+        return $.trim($(selector).val() || '') === '';
+    }).length;
+
+    if (cantidadVacios > 0) {
+        ToastifyWarning('Hay turnos sin título. Esas tablas se mostrarán sin encabezado en el contrato.');
+    }
+}
+
 function finalizar() {
+    advertirTitulosTurnosVacios();
     $("#global-loader").fadeIn("slow");
     //validar si todos los formularios estan completos
     //Capturar los datos del formulario Identificacion de las partes
@@ -1710,6 +1729,9 @@ function finalizar() {
                 tipojornada: tipojornada,
                 horaspactadas: horaspactadas,
                 horarioturno: horarioturno,
+                titulomatutino: $("#titulomatutino").val() || '',
+                titulotarde: $("#titulotarde").val() || '',
+                titulonoche: $("#titulonoche").val() || '',
                 dias: dias,
                 colacion: colacion,
                 colacionimp: colacionimp,
@@ -1818,6 +1840,9 @@ function finalizar() {
                 duracionjor: duracionjor,
                 diasf: diasf,
                 horarioturno: horarioturno,
+                titulomatutino: $("#titulomatutino").val() || '',
+                titulotarde: $("#titulotarde").val() || '',
+                titulonoche: $("#titulonoche").val() || '',
                 rotativo: rotativo,
                 horaspactadas: horaspactadas,
                 colaimpu: colaimpu
@@ -2408,6 +2433,9 @@ function generar(valor) {
                 tipojornada: tipojornada,
                 horaspactadas: horaspactadas,
                 horarioturno: horarioturno,
+                titulomatutino: $("#titulomatutino").val() || '',
+                titulotarde: $("#titulotarde").val() || '',
+                titulonoche: $("#titulonoche").val() || '',
                 dias: dias,
                 colacion: colacion,
                 colacionimp: colacionimp,
@@ -2514,6 +2542,9 @@ function generar(valor) {
                 duracionjor: duracionjor,
                 diasf: diasf,
                 horarioturno: horarioturno,
+                titulomatutino: $("#titulomatutino").val() || '',
+                titulotarde: $("#titulotarde").val() || '',
+                titulonoche: $("#titulonoche").val() || '',
                 rotativo: rotativo,
                 horaspactadas: horaspactadas,
                 colaimpu: colaimpu,
