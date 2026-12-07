@@ -952,6 +952,17 @@ function checktodo4() {
     calcularHorasNoche();
 }
 
+// Permite seleccionar domingo directamente y mantiene sincronizada la
+// declaración de trabajo en domingos y festivos del Artículo 38.
+function seleccionardomingo(elemento, recalcularSeleccion) {
+    if (elemento.checked) {
+        $("#incluye").prop("checked", true);
+        incluyedomingo();
+    }
+
+    recalcularSeleccion();
+}
+
 //function incluyedomingo
 function incluyedomingo() {
     //Validar si el elemento  esta checkeado

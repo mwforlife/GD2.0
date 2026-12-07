@@ -20,6 +20,8 @@ if (isset($_SESSION['CURRENT_ENTERPRISE'])) {
 
 if (isset($_GET['code'])) {
 	$trabajador = $_GET['code'];
+	$_SESSION['TRABAJADOR_ID'] = $trabajador;
+	$_SESSION['TRABJADOR_CONTRATO'] = $trabajador;
 	$tra = $c->buscartrabajador($trabajador);
 	$emp = $c->buscarEmpresavalor($empresa);
 	$dom = $c->ultimodomiciliotexto($trabajador);
@@ -27,9 +29,11 @@ if (isset($_GET['code'])) {
 	$afp = $c->ultimaprevision($trabajador);
 	if ($afp == false) {
 		header("Location: infoprevisional.php");
+		exit;
 	}
 } else {
 	header("Location: buscartrabajador.php");
+	exit;
 }
 
 $permiso = $c->listarPermisosUsuario1($_SESSION['USER_ID']);

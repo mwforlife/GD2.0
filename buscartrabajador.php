@@ -625,6 +625,7 @@ foreach ($permiso as $p) {
 														echo "<td class='text-muted fs-15 font-weight-semibold'>";
 														//Imprimir Fecha en formato dd-mm-yyyy
 														echo date("d-m-Y", strtotime($object->getNacimiento()));
+																echo "</td>";
 														
 														echo "<td class='text-muted fs-15 font-weight-semibold'>";
 

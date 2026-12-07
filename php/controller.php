@@ -68,13 +68,13 @@ require 'Class/Movpersonal.php';
 class Controller
 {
     public $host = "localhost";
-    /*Variables*/
+    /*Variables
     public $user = "root";
     public $pass = "Penki1999@";
     public $bd = "gestordocumentos";
 
 
-    /*Variables BD Remota
+    /*Variables BD Remota*/
     public $user = 'apoyoconta1_admin';
     public $pass = 'Administrad0r2023%$#@';
     public $bd = 'apoyoconta1_kairos';
@@ -1400,7 +1400,16 @@ class Controller
     public function listartrabajadoresactivos($empresa)
     {
         $this->conexion();
-        $sql = "select trabajadores.id as id, contratos.id as contrato, rut, dni, trabajadores.nombre as nombre, primerapellido,segundoapellido,fechanacimiento, fechainicio as fechanacimiento, sexo, centrocosto.nombre as centrocosto, estadocivil, nacionalidad, discapacidad,contratos.id as centroid, pension, trabajadores.empresa as empresa from centrocosto,trabajadores,contratos where trabajadores.id=contratos.trabajador and trabajadores.empresa = $empresa and contratos.estado=1 and centrocosto.id=contratos.centrocosto group by trabajadores.id;";
+        $sql = "select trabajadores.id as id, contratos.id as contrato, rut, dni, trabajadores.nombre as nombre, primerapellido, segundoapellido, fechainicio as fechanacimiento, sexo, centrocosto.nombre as centrocosto, estadocivil, nacionalidad, discapacidad, contratos.id as centroid, pension, trabajadores.empresa as empresa
+                from trabajadores
+                inner join contratos on trabajadores.id = contratos.trabajador
+                inner join centrocosto on centrocosto.id = contratos.centrocosto
+                where trabajadores.empresa = $empresa
+                  and contratos.estado = 1
+                  and contratos.id = (select max(c2.id)
+                                      from contratos c2
+                                      where c2.trabajador = trabajadores.id
+                                        and c2.estado = 1);";
         $result = $this->mi->query($sql);
         $lista = array();
         while ($rs = mysqli_fetch_array($result)) {

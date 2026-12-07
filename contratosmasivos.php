@@ -1804,7 +1804,7 @@ foreach ($permiso as $p) {
 																<td class="text-center"><input type="checkbox" class="dias1" id="dias14" onclick="checktodo1()"></td>
 																<td class="text-center"><input type="checkbox" class="dias1" id="dias15" onclick="checktodo1()"></td>
 																<td class="text-center"><input type="checkbox" class="dias1" id="dias16" onclick="checktodo1()"></td>
-																<td class="text-center"><input type="checkbox" class="dias1" id="dias17" onclick="checktodo1()" disabled></td>
+																<td class="text-center"><input type="checkbox" class="dias1" id="dias17" onclick="seleccionardomingo(this, checktodo1)"></td>
 															</tr>
 															<tr>
 																<td>Hora de Inicio</td>
@@ -1866,7 +1866,7 @@ foreach ($permiso as $p) {
 																<td class="text-center"><input type="checkbox" class="dias2" id="dias24" onclick="checktodo2()"></td>
 																<td class="text-center"><input type="checkbox" class="dias2" id="dias25" onclick="checktodo2()"></td>
 																<td class="text-center"><input type="checkbox" class="dias2" id="dias26" onclick="checktodo2()"></td>
-																<td class="text-center"><input type="checkbox" class="dias2" id="dias27" disabled onclick="checktodo2()"></td>
+																<td class="text-center"><input type="checkbox" class="dias2" id="dias27" onclick="seleccionardomingo(this, checktodo2)"></td>
 															</tr>
 															<tr>
 																<td>Hora de Inicio</td>
@@ -1928,7 +1928,7 @@ foreach ($permiso as $p) {
 																<td class="text-center"><input type="checkbox" class="dias3" id="dias34" onclick="checktodo3()"></td>
 																<td class="text-center"><input type="checkbox" class="dias3" id="dias35" onclick="checktodo3()"></td>
 																<td class="text-center"><input type="checkbox" class="dias3" id="dias36" onclick="checktodo3()"></td>
-																<td class="text-center"><input type="checkbox" class="dias3" id="dias37" onclick="checktodo3()" disabled></td>
+																<td class="text-center"><input type="checkbox" class="dias3" id="dias37" onclick="seleccionardomingo(this, checktodo3)"></td>
 															</tr>
 															<tr>
 																<td>Hora de Inicio</td>
@@ -1990,7 +1990,7 @@ foreach ($permiso as $p) {
 																<td class="text-center"><input type="checkbox" class="dias4" id="dias44" onclick="checktodo4()"></td>
 																<td class="text-center"><input type="checkbox" class="dias4" id="dias45" onclick="checktodo4()"></td>
 																<td class="text-center"><input type="checkbox" class="dias4" id="dias46" onclick="checktodo4()"></td>
-																<td class="text-center"><input type="checkbox" class="dias4" id="dias47" onclick="checktodo4()" disabled></td>
+																<td class="text-center"><input type="checkbox" class="dias4" id="dias47" onclick="seleccionardomingo(this, checktodo4)"></td>
 															</tr>
 															<tr>
 																<td>Hora de Inicio</td>
