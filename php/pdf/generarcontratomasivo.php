@@ -10,6 +10,18 @@ $c = new Controller();
 require_once '../plugins/vendor/autoload.php';
 session_start();
 
+function eliminarLineaPlantillaVacia($contenido, $campo) {
+    $campoRegex = preg_quote('{' . $campo . '}', '~');
+    foreach (['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as $etiqueta) {
+        $contenido = preg_replace(
+            '~<' . $etiqueta . '\\b[^>]*>(?:(?!</' . $etiqueta . '>).)*' . $campoRegex . '(?:(?!</' . $etiqueta . '>).)*</' . $etiqueta . '>~is',
+            '',
+            $contenido
+        );
+    }
+    return preg_replace('~^[^\\r\\n]*' . $campoRegex . '[^\\r\\n]*(?:\\r?\\n|$)~mi', '', $contenido);
+}
+
 // Validar sesión de usuario
 if (!isset($_SESSION['USER_ID'])) {
     header('Content-Type: application/json');
@@ -383,6 +395,9 @@ if (isset($_POST['idempresa']) && isset($_POST['tipocontratoid'])) {
         $dias = $_POST['dias'];
         $colacion = $_POST['colacion'];
         $colacionimp = $_POST['colacionimp'];
+        $horaInicioColacion = trim($_POST['hora_inicio_colacion'] ?? '');
+        $horaTerminoColacion = trim($_POST['hora_termino_colacion'] ?? '');
+        $colacionMinutos = (is_numeric($colacion) && floatval($colacion) > 0) ? $colacion . ' minutos' : '';
         $duracionjor = $_POST['duracionjor'];
         $colaimpu = $_POST['colaimpu'];
         switch ($duracionjor) {
@@ -646,7 +661,6 @@ if (isset($_POST['idempresa']) && isset($_POST['tipocontratoid'])) {
 
         if ($horarioturno == 1) {
             $rotativo = "";
-            $distribucion .= "<p>Duración de colación: " . $colacion . " minutos</p>";
             //Jornada Normal
             //Formato Hora HH:MM
             $lunes = $_POST['lunes'];
@@ -765,7 +779,6 @@ if (isset($_POST['idempresa']) && isset($_POST['tipocontratoid'])) {
         }
 
         if ($horarioturno == 3) {
-            $distribucion .= "<p>Duración de colación: " . $colacion . " minutos</p>";
             $distribucion = "";
 
             //Jornada Matutina
@@ -994,7 +1007,6 @@ if (isset($_POST['idempresa']) && isset($_POST['tipocontratoid'])) {
 
         if ($horarioturno == 4) {
             //Jornada Tarde
-            $distribucion .= "<p>Duración de colación: " . $colacion . " minutos</p>";
             $distribucion .= "";
             //Formato Hora HH:MM
             $lunest = $_POST['lunest'];
@@ -1220,7 +1232,6 @@ if (isset($_POST['idempresa']) && isset($_POST['tipocontratoid'])) {
 
         if ($horarioturno == 5) {
             //Jornada Matutina
-            $distribucion .= "<p>Duración de colación: " . $colacion . " minutos</p>";
             $distribucion .= "";
 
             //Formato Hora HH:MM
@@ -1448,7 +1459,6 @@ if (isset($_POST['idempresa']) && isset($_POST['tipocontratoid'])) {
 
         if ($horarioturno == 6) {
             //Jornada Matutina
-            $distribucion .= "<p>Duración de colación: " . $colacion . " minutos</p>";
             $distribucion .= "";
             //Formato Hora HH:MM
             $lunesm = $_POST['lunesm'];
@@ -1976,8 +1986,10 @@ if (isset($_POST['idempresa']) && isset($_POST['tipocontratoid'])) {
             "{TIPO_JORNADA}" => $tipojornada,
             "{DURACION_JORNADA_HORAS}" => $dias,
             "{DURACION_JORNADA_MENSUAL}" => $duracionjor,
-            "{COLACION_MINUTOS}" => $colacion,
+            "{COLACION_MINUTOS}" => $colacionMinutos,
             "{COLACION_IMPUTABLES_MINUTOS}" => $colacionimp,
+            "{COLACION_HORA_INICIO}" => $horaInicioColacion,
+            "{COLACION_HORA_TERMINO}" => $horaTerminoColacion,
             "{ROTACION}" => $rotativo,
 
             "{DISTRIBUCION_JORNADA}" => $distribucion,
@@ -1986,6 +1998,14 @@ if (isset($_POST['idempresa']) && isset($_POST['tipocontratoid'])) {
             "{TERMINO_CONTRATO}" => $fecha_termino,
             "{ESTIPULACIONES}" => $estipulaciones
         );
+
+        if ($colacionMinutos === '') {
+            $contenido = eliminarLineaPlantillaVacia($contenido, 'COLACION_MINUTOS');
+        }
+        if ($horaInicioColacion === '' || $horaTerminoColacion === '') {
+            $contenido = eliminarLineaPlantillaVacia($contenido, 'COLACION_HORA_INICIO');
+            $contenido = eliminarLineaPlantillaVacia($contenido, 'COLACION_HORA_TERMINO');
+        }
 
         foreach (array_keys($swap_var) as $key) {
             $contenido = str_replace($key, $swap_var[$key], $contenido);

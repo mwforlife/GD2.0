@@ -1306,6 +1306,8 @@ function generar(valor) {
   var colacion = $("#colacion").val();
   var colaimpu = $("#colaimpu").val();
   var colacionimp = $("#colacionimp").val();
+  var hora_inicio_colacion = $("#hora_inicio_colacion").val() || '';
+  var hora_termino_colacion = $("#hora_termino_colacion").val() || '';
   var fecha_inicio = $("#fecha_inicio").val();
   var fecha_termino = $("#fecha_termino").val();
   var estipulacion13 = $("#estipulacion13").val();
@@ -1826,6 +1828,8 @@ function generar(valor) {
         dias: dias,
         colacion: colacion,
         colacionimp: colacionimp,
+        hora_inicio_colacion: hora_inicio_colacion,
+        hora_termino_colacion: hora_termino_colacion,
         fecha_inicio: fecha_inicio,
         fecha_termino: fecha_termino,
         estipulacion1: estipulacion1,

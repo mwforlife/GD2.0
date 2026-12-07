@@ -1995,6 +1995,18 @@ foreach ($permiso as $p) {
 														<input class="form-control" id="colacionimp" name="colacionimp" placeholder="" required>
 													</div>
 												</div>
+										<div class="col-lg-6 cola">
+											<div class="form-group select2-lg">
+												<label for="hora_inicio_colacion">Hora de inicio de colación (opcional):</label>
+												<input type="time" class="form-control" id="hora_inicio_colacion" name="hora_inicio_colacion">
+											</div>
+										</div>
+										<div class="col-lg-6 cola">
+											<div class="form-group select2-lg">
+												<label for="hora_termino_colacion">Hora de término de colación (opcional):</label>
+												<input type="time" class="form-control" id="hora_termino_colacion" name="hora_termino_colacion">
+											</div>
+										</div>
 											</div>
 											<div class="row excluido ">
 												<div class="col-lg-12">

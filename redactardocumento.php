@@ -792,6 +792,8 @@ foreach ($permiso as $p) {
 											<button class="btn btn-sm btn-outline-primary btn-block mb-2 field-btn" data-field="COLACION_MINUTOS" onclick="agregarcampo('COLACION_MINUTOS')">Colación en Minutos</button>
 											<button class="btn btn-sm btn-outline-primary btn-block mb-2 field-btn" data-field="ROTACION" onclick="agregarcampo('ROTACION')">Rotación</button>
 											<button class="btn btn-sm btn-outline-primary btn-block mb-2 field-btn" data-field="COLACION_IMPUTABLES_MINUTOS" onclick="agregarcampo('COLACION_IMPUTABLES_MINUTOS')">Colación Imputables en Minutos</button>
+											<button class="btn btn-sm btn-outline-primary btn-block mb-2 field-btn" data-field="COLACION_HORA_INICIO" onclick="agregarcampo('COLACION_HORA_INICIO')">Hora Inicio Colación</button>
+											<button class="btn btn-sm btn-outline-primary btn-block mb-2 field-btn" data-field="COLACION_HORA_TERMINO" onclick="agregarcampo('COLACION_HORA_TERMINO')">Hora Término Colación</button>
 											<button class="btn btn-sm btn-outline-primary btn-block mb-2 field-btn" data-field="DISTRIBUCION_JORNADA" onclick="agregarcampo('DISTRIBUCION_JORNADA')">Distribución de Jornada</button>
 										</div>
 									</div>
@@ -1254,6 +1256,8 @@ foreach ($permiso as $p) {
 						<div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 mt-3 mb-3"><button class="btn btn-success btn-block" data-dismiss="modal" onclick="agregarcampo('COLACION_MINUTOS')">COLACION EN MINUTOS</button></div>
 						<div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 mt-3 mb-3"><button class="btn btn-success btn-block" data-dismiss="modal" onclick="agregarcampo('ROTACION')">ROTACION</button></div>
 						<div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 mt-3 mb-3"><button class="btn btn-success btn-block" data-dismiss="modal" onclick="agregarcampo('COLACION_IMPUTABLES_MINUTOS')">COLACION IMPUTABLES EN MINUTOS</button></div>
+						<div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 mt-3 mb-3"><button class="btn btn-success btn-block" data-dismiss="modal" onclick="agregarcampo('COLACION_HORA_INICIO')">HORA INICIO COLACION</button></div>
+						<div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 mt-3 mb-3"><button class="btn btn-success btn-block" data-dismiss="modal" onclick="agregarcampo('COLACION_HORA_TERMINO')">HORA TERMINO COLACION</button></div>
 
 						<!-------------------------------------DISTRIBUCION DE JORNADA---------------------------------------->
 						<div class="col-md-12">

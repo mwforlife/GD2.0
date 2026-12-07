@@ -8,6 +8,14 @@ function assertContains(string $needle, string $haystack, string $message): void
     }
 }
 
+function assertNotContains(string $needle, string $haystack, string $message): void
+{
+    if (strpos($haystack, $needle) !== false) {
+        fwrite(STDERR, "FALLO: {$message}\n");
+        exit(1);
+    }
+}
+
 $root = dirname(__DIR__);
 $buscarTrabajador = file_get_contents($root . '/buscartrabajador.php');
 $contratoIndividual = file_get_contents($root . '/contratoindividual.php');
@@ -17,6 +25,9 @@ $documentoMasivo = file_get_contents($root . '/JsFunctions/documentomasivo.js');
 $controller = file_get_contents($root . '/php/controller.php');
 $contratoPdfIndividual = file_get_contents($root . '/php/pdf/generarcontratoindividual.php');
 $contratoPdfMasivo = file_get_contents($root . '/php/pdf/generarcontratomasivo.php');
+$redactarDocumento = file_get_contents($root . '/redactardocumento.php');
+$confirmarIndividual = file_get_contents($root . '/php/pdf/confirmarcontrato.php');
+$confirmarMasivo = file_get_contents($root . '/php/pdf/confirmarcontratomasivo.php');
 
 assertContains('echo "</td>";', $buscarTrabajador, 'la tabla debe cerrar la celda de fecha');
 assertContains("\$_SESSION['TRABAJADOR_ID'] = \$trabajador;", $contratoIndividual, 'el trabajador debe conservarse al completar su previsión');
@@ -41,5 +52,19 @@ assertContains('$comuna = (int) $_POST[\'id\']', file_get_contents($root . '/php
 assertContains('limpiarzonasusuario', $controller, 'debe existir una limpieza de zonas temporales por usuario');
 assertContains("limpiarzonasusuario(\$_SESSION['USER_ID'])", file_get_contents($root . '/php/pdf/confirmarcontrato.php'), 'el contrato individual debe limpiar sus zonas al confirmarse');
 assertContains("limpiarzonasusuario(\$_SESSION['USER_ID'])", file_get_contents($root . '/php/pdf/confirmarcontratomasivo.php'), 'el contrato masivo debe limpiar sus zonas al confirmarse');
+assertContains('name="hora_inicio_colacion"', $contratoIndividual, 'el contrato individual debe permitir la hora inicial de colación');
+assertContains('name="hora_termino_colacion"', $contratosMasivos, 'el contrato masivo debe permitir la hora final de colación');
+assertContains('COLACION_HORA_INICIO', $redactarDocumento, 'el redactor debe ofrecer la hora inicial de colación');
+assertContains('COLACION_HORA_TERMINO', $redactarDocumento, 'el redactor debe ofrecer la hora final de colación');
+assertContains("floatval(\$colacion) > 0", $contratoPdfIndividual, 'la duración de colación individual debe omitirse cuando vale cero');
+assertContains("floatval(\$colacion) > 0", $contratoPdfMasivo, 'la duración de colación masiva debe omitirse cuando vale cero');
+assertContains('hora_inicio_colacion', $confirmarIndividual, 'el horario de colación individual debe persistirse');
+assertContains('hora_termino_colacion', $confirmarMasivo, 'el horario de colación masivo debe persistirse');
+assertNotContains('$distribucion .= $detalleColacion;', $contratoPdfIndividual, 'la distribución individual no debe duplicar los campos de colación');
+assertNotContains('$distribucion .= $detalleColacion;', $contratoPdfMasivo, 'la distribución masiva no debe duplicar los campos de colación');
+assertContains('eliminarLineaPlantillaVacia', $contratoPdfIndividual, 'el contrato individual debe quitar líneas de colación vacías');
+assertContains('eliminarLineaPlantillaVacia', $contratoPdfMasivo, 'el contrato masivo debe quitar líneas de colación vacías');
+assertContains(". ' minutos'", $contratoPdfIndividual, 'la duración individual debe incluir la unidad minutos');
+assertContains(". ' minutos'", $contratoPdfMasivo, 'la duración masiva debe incluir la unidad minutos');
 
 echo "OK: regresiones de contratos verificadas\n";

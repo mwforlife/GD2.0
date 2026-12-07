@@ -247,6 +247,8 @@ try {
                 rotativo,
                 colacion_imputable,
                 colacion_imputable_tiempo,
+                hora_inicio_colacion,
+                hora_termino_colacion,
                 register_at
             ) VALUES (
                 $trabajadorId,
@@ -310,6 +312,8 @@ try {
                 '" . addslashes($_POST['rotativo'] ?? '') . "',
                 '" . addslashes($_POST['colacionimp'] ?? '') . "',
                 '" . addslashes($_POST['colanoipu'] ?? '') . "',
+                " . (!empty($_POST['hora_inicio_colacion']) ? "'" . addslashes($_POST['hora_inicio_colacion']) . "'" : "NULL") . ",
+                " . (!empty($_POST['hora_termino_colacion']) ? "'" . addslashes($_POST['hora_termino_colacion']) . "'" : "NULL") . ",
                 NOW()
             )";
 
